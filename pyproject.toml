@@ -1,0 +1,60 @@
+[project]
+name = "safe-imap-mcp"
+version = "0.1.0"
+description = "Read-only stdio MCP server exposing a single folder of an IMAP mailbox"
+readme = "README.md"
+authors = [
+    { name = "Tom Taylor", email = "tom@tomtaylor.co.uk" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "charset-normalizer>=3.5.3",
+    "html-text>=0.7.1",
+    "imapclient>=4.3.0",
+    "mcp>=2.3.0",
+    "openpyxl>=3.1.5",
+    "pypdf>=7.3.0",
+    "python-docx>=1.2.0",
+]
+
+[project.scripts]
+safe-imap-mcp = "safe_imap_mcp.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not integration'"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: requires a live IMAP server (GreenMail)"]
+
+[tool.coverage.run]
+branch = true
+source = ["safe_imap_mcp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S", "PT"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
