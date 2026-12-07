@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from safe_imap_mcp.config import ConfigError, load_config
+from safe_imap_mcp_server.config import ConfigError, load_config
 
 BASE_ARGS = ["--host", "imap.example.com", "--username", "me@example.com"]
 BASE_ENV = {"SAFE_IMAP_PASSWORD": "secret"}

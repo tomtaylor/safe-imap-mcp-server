@@ -87,7 +87,7 @@ Safety:
 ## 8. Architecture
 
 ```
-src/safe_imap_mcp/
+src/safe_imap_mcp_server/
   cli.py           # entry point: load config, configure logging, run server
   config.py        # CLI and env parsing, validation -> frozen Config dataclass
   mailbox.py       # ReadOnlyMailbox protocol and errors

@@ -1,6 +1,6 @@
 import pytest
 
-from safe_imap_mcp.ids import Kind, Ref
+from safe_imap_mcp_server.ids import Kind, Ref
 from tests.helpers import encode_raw
 
 

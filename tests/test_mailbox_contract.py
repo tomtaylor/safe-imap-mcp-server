@@ -18,8 +18,8 @@ from typing import Any
 
 import pytest
 
-from safe_imap_mcp.headers import decode_subject, parse_headers
-from safe_imap_mcp.mailbox import FolderNotFound, ReadOnlyMailbox, SearchText
+from safe_imap_mcp_server.headers import decode_subject, parse_headers
+from safe_imap_mcp_server.mailbox import FolderNotFound, ReadOnlyMailbox, SearchText
 from tests.fake_mailbox import FakeMailbox, make_message
 
 SEEDED = [
@@ -60,7 +60,7 @@ def _real_backend() -> Iterator[Backend]:
         pytest.skip("set SAFE_IMAP_TEST_HOST to run against a real IMAP server")
     from imapclient import IMAPClient  # pyright: ignore[reportMissingTypeStubs]
 
-    from safe_imap_mcp.imap_adapter import ImapClientMailbox
+    from safe_imap_mcp_server.imap_adapter import ImapClientMailbox
 
     port = int(os.environ.get("SAFE_IMAP_TEST_PORT", "3143"))
     username = os.environ.get("SAFE_IMAP_TEST_USERNAME", "test@localhost")

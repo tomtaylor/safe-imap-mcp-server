@@ -1,6 +1,6 @@
 import pytest
 
-from safe_imap_mcp.headers import decode_subject, parse_headers, topmost
+from safe_imap_mcp_server.headers import decode_subject, parse_headers, topmost
 from tests.helpers import headers
 
 

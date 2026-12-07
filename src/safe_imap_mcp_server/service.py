@@ -16,19 +16,19 @@ from email.utils import parsedate_to_datetime
 
 from pydantic import BaseModel, Field
 
-from safe_imap_mcp.attachments import SaveError, save_attachment
-from safe_imap_mcp.config import Config
-from safe_imap_mcp.content import BodyFormat, FoundAttachment, find_attachment, parse_message
-from safe_imap_mcp.extract import ExtractedText, ExtractionError, extract_text
-from safe_imap_mcp.headers import decode_subject, topmost
-from safe_imap_mcp.index import (
+from safe_imap_mcp_server.attachments import SaveError, save_attachment
+from safe_imap_mcp_server.config import Config
+from safe_imap_mcp_server.content import BodyFormat, FoundAttachment, find_attachment, parse_message
+from safe_imap_mcp_server.extract import ExtractedText, ExtractionError, extract_text
+from safe_imap_mcp_server.headers import decode_subject, topmost
+from safe_imap_mcp_server.index import (
     MAX_LIMIT,
     FoundMessage,
     InvalidCursor,
     InvalidPageToken,
     MessageIndex,
 )
-from safe_imap_mcp.mailbox import Criterion, LoginFailed, MailboxError, SearchText
+from safe_imap_mcp_server.mailbox import Criterion, LoginFailed, MailboxError, SearchText
 
 log = logging.getLogger(__name__)
 

@@ -19,7 +19,7 @@ from typing import Literal
 
 from charset_normalizer import from_bytes
 
-from safe_imap_mcp.content import html_to_text
+from safe_imap_mcp_server.content import html_to_text
 
 type Kind = Literal["pdf", "docx", "xlsx", "html", "text"]
 

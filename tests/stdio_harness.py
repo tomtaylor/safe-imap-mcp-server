@@ -6,8 +6,8 @@ and the isolated (spawned) attachment extractor.
 
 from email.message import EmailMessage
 
-from safe_imap_mcp.config import load_config
-from safe_imap_mcp.server import run_server
+from safe_imap_mcp_server.config import load_config
+from safe_imap_mcp_server.server import run_server
 from tests.documents import make_pdf
 from tests.fake_mailbox import FakeMailbox
 

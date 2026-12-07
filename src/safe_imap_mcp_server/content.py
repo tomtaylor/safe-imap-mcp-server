@@ -13,7 +13,7 @@ from typing import Literal, cast
 
 import html_text
 
-from safe_imap_mcp.headers import decode_subject
+from safe_imap_mcp_server.headers import decode_subject
 
 type BodyFormat = Literal["text", "html"]
 

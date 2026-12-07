@@ -1,5 +1,5 @@
 [project]
-name = "safe-imap-mcp"
+name = "safe-imap-mcp-server"
 version = "0.1.0"
 description = "Read-only stdio MCP server exposing a single folder of an IMAP mailbox"
 readme = "README.md"
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.scripts]
-safe-imap-mcp = "safe_imap_mcp.cli:main"
+safe-imap-mcp-server = "safe_imap_mcp_server.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
@@ -42,7 +42,7 @@ markers = ["integration: requires a live IMAP server (GreenMail)"]
 
 [tool.coverage.run]
 branch = true
-source = ["safe_imap_mcp"]
+source = ["safe_imap_mcp_server"]
 
 [tool.ruff]
 line-length = 100

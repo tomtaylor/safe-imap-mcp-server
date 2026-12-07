@@ -17,9 +17,9 @@ from imapclient.exceptions import (  # pyright: ignore[reportMissingTypeStubs]
 )
 from imapclient.imapclient import literal  # pyright: ignore[reportMissingTypeStubs]
 
-from safe_imap_mcp.config import load_config
-from safe_imap_mcp.imap_adapter import ImapClientMailbox, connect
-from safe_imap_mcp.mailbox import (
+from safe_imap_mcp_server.config import load_config
+from safe_imap_mcp_server.imap_adapter import ImapClientMailbox, connect
+from safe_imap_mcp_server.mailbox import (
     CommandFailed,
     ConnectionLost,
     FetchedHeaders,

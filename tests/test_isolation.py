@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from safe_imap_mcp.extract import ExtractedText, ExtractionError, extract_text, run_isolated
+from safe_imap_mcp_server.extract import ExtractedText, ExtractionError, extract_text, run_isolated
 from tests.documents import make_pdf
 
 # Workers must be importable top-level functions for the spawn start method.

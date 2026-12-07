@@ -5,15 +5,15 @@ import os
 import sys
 from collections.abc import Callable, Mapping, Sequence
 
-from safe_imap_mcp.config import Config, ConfigError, load_config
+from safe_imap_mcp_server.config import Config, ConfigError, load_config
 
-log = logging.getLogger("safe_imap_mcp")
+log = logging.getLogger("safe_imap_mcp_server")
 
 ServerRunner = Callable[[Config], None]
 
 
 def _run_server(config: Config) -> None:
-    from safe_imap_mcp.server import run_server
+    from safe_imap_mcp_server.server import run_server
 
     run_server(config)
 
@@ -38,7 +38,7 @@ def main(
             sys.argv[1:] if argv is None else argv, os.environ if env is None else env
         )
     except ConfigError as exc:
-        print(f"safe-imap-mcp: configuration error: {exc}", file=sys.stderr)
+        print(f"safe-imap-mcp-server: configuration error: {exc}", file=sys.stderr)
         sys.exit(2)
 
     _configure_logging(config.log_level)

@@ -3,8 +3,14 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from safe_imap_mcp.ids import Ref
-from safe_imap_mcp.index import FoundMessage, InvalidCursor, InvalidPageToken, MessageIndex, Page
+from safe_imap_mcp_server.ids import Ref
+from safe_imap_mcp_server.index import (
+    FoundMessage,
+    InvalidCursor,
+    InvalidPageToken,
+    MessageIndex,
+    Page,
+)
 from tests.fake_mailbox import FakeMailbox, make_message
 from tests.helpers import encode_raw
 

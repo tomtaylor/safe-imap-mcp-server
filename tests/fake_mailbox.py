@@ -4,8 +4,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 
-from safe_imap_mcp.headers import all_values, decode_subject, parse_headers
-from safe_imap_mcp.mailbox import (
+from safe_imap_mcp_server.headers import all_values, decode_subject, parse_headers
+from safe_imap_mcp_server.mailbox import (
     CommandFailed,
     ConnectionLost,
     Criterion,

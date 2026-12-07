@@ -4,7 +4,7 @@ import base64
 import json
 from email.message import Message
 
-from safe_imap_mcp.headers import parse_headers
+from safe_imap_mcp_server.headers import parse_headers
 
 
 def headers(*lines: str) -> Message:

@@ -10,9 +10,9 @@ from dataclasses import dataclass
 from datetime import datetime
 from email.message import Message
 
-from safe_imap_mcp.headers import parse_headers
-from safe_imap_mcp.ids import Ref
-from safe_imap_mcp.mailbox import Criterion, ReadOnlyMailbox
+from safe_imap_mcp_server.headers import parse_headers
+from safe_imap_mcp_server.ids import Ref
+from safe_imap_mcp_server.mailbox import Criterion, ReadOnlyMailbox
 
 MAX_LIMIT = 100
 

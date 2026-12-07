@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 import pytest
 
-from safe_imap_mcp.mailbox import (
+from safe_imap_mcp_server.mailbox import (
     CommandFailed,
     ConnectionLost,
     FolderNotFound,
@@ -12,7 +12,7 @@ from safe_imap_mcp.mailbox import (
     LoginFailed,
     MailboxError,
 )
-from safe_imap_mcp.reconnect import ReconnectingMailbox
+from safe_imap_mcp_server.reconnect import ReconnectingMailbox
 from tests.fake_mailbox import FakeConnection as Connection
 from tests.fake_mailbox import FakeMailbox, make_message
 

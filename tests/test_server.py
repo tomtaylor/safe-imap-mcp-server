@@ -10,13 +10,13 @@ from typing import Any
 import pytest
 from mcp import Client
 
-from safe_imap_mcp.config import Config, load_config
-from safe_imap_mcp.extract import extract_text, extract_text_inline
-from safe_imap_mcp.ids import Ref
-from safe_imap_mcp.index import MessageIndex
-from safe_imap_mcp.mailbox import LoginFailed, MailboxError, SearchText
-from safe_imap_mcp.server import _serve_stdio, build_server  # pyright: ignore[reportPrivateUsage]
-from safe_imap_mcp.service import MailService, ToolFailure
+from safe_imap_mcp_server.config import Config, load_config
+from safe_imap_mcp_server.extract import extract_text, extract_text_inline
+from safe_imap_mcp_server.ids import Ref
+from safe_imap_mcp_server.index import MessageIndex
+from safe_imap_mcp_server.mailbox import LoginFailed, MailboxError, SearchText
+from safe_imap_mcp_server.server import _serve_stdio, build_server  # pyright: ignore[reportPrivateUsage]
+from safe_imap_mcp_server.service import MailService, ToolFailure
 from tests.documents import make_docx, make_pdf
 from tests.fake_mailbox import FakeMailbox, make_message
 from tests.helpers import encode_raw

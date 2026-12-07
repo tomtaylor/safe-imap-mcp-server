@@ -4,10 +4,10 @@ import pytest
 from mcp import Client
 from mcp.server.mcpserver import MCPServer
 
-from safe_imap_mcp.cli import main
-from safe_imap_mcp.config import Config, load_config
-from safe_imap_mcp.mailbox import MailboxError
-from safe_imap_mcp.server import run_server
+from safe_imap_mcp_server.cli import main
+from safe_imap_mcp_server.config import Config, load_config
+from safe_imap_mcp_server.mailbox import MailboxError
+from safe_imap_mcp_server.server import run_server
 from tests.fake_mailbox import FakeConnection, FakeMailbox, make_message
 
 BASE_ARGS = ["--host", "imap.example.com", "--username", "me@example.com"]
@@ -89,10 +89,10 @@ def test_run_server_reports_connection_failures(capsys: pytest.CaptureFixture[st
 
 
 def test_default_runner_starts_the_real_server(monkeypatch: pytest.MonkeyPatch) -> None:
-    import safe_imap_mcp.server
+    import safe_imap_mcp_server.server
 
     started: list[Config] = []
-    monkeypatch.setattr(safe_imap_mcp.server, "run_server", started.append)
+    monkeypatch.setattr(safe_imap_mcp_server.server, "run_server", started.append)
 
     main([*BASE_ARGS, "--folder", "Agent"], BASE_ENV)
 

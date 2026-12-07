@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from safe_imap_mcp.attachments import SavedFile, SaveError, safe_filename, save_attachment
+from safe_imap_mcp_server.attachments import SavedFile, SaveError, safe_filename, save_attachment
 
 MESSAGE_ID = "WyJJTkJPWCIsMTAsMV0"
 

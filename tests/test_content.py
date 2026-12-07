@@ -3,7 +3,13 @@ from email.message import EmailMessage
 
 import pytest
 
-from safe_imap_mcp.content import AttachmentInfo, Body, ParsedMessage, html_to_text, parse_message
+from safe_imap_mcp_server.content import (
+    AttachmentInfo,
+    Body,
+    ParsedMessage,
+    html_to_text,
+    parse_message,
+)
 
 
 def test_html_to_text_keeps_text_and_block_breaks() -> None:
@@ -295,7 +301,7 @@ def test_malformed_attached_email_does_not_raise() -> None:
 def test_decoded_payload_of_message_part_with_unparsed_payload() -> None:
     from email.message import Message
 
-    from safe_imap_mcp.content import decoded_payload
+    from safe_imap_mcp_server.content import decoded_payload
 
     part = Message()
     part["Content-Type"] = "message/rfc822"
@@ -317,7 +323,7 @@ def message_with_attachments() -> bytes:
 
 
 def test_find_attachment_returns_decoded_bytes_and_metadata() -> None:
-    from safe_imap_mcp.content import find_attachment
+    from safe_imap_mcp_server.content import find_attachment
 
     found = find_attachment(message_with_attachments(), "2")
 
@@ -327,7 +333,7 @@ def test_find_attachment_returns_decoded_bytes_and_metadata() -> None:
 
 
 def test_find_attachment_reports_the_text_charset() -> None:
-    from safe_imap_mcp.content import find_attachment
+    from safe_imap_mcp_server.content import find_attachment
 
     found = find_attachment(message_with_attachments(), "3")
 
@@ -340,6 +346,6 @@ def test_find_attachment_reports_the_text_charset() -> None:
     "attachment_id", ["1", "1.1", "1.2", "4", "0", "", "2.1", "../2", "2 ", "x"]
 )
 def test_find_attachment_only_returns_listed_attachments(attachment_id: str) -> None:
-    from safe_imap_mcp.content import find_attachment
+    from safe_imap_mcp_server.content import find_attachment
 
     assert find_attachment(message_with_attachments(), attachment_id) is None

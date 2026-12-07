@@ -12,12 +12,12 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 from pydantic import Field
 
-from safe_imap_mcp.config import Config
-from safe_imap_mcp.imap_adapter import connect as imap_connect
-from safe_imap_mcp.index import MessageIndex
-from safe_imap_mcp.mailbox import FolderNotFound, MailboxError, ReadOnlyMailbox
-from safe_imap_mcp.reconnect import ReconnectingMailbox
-from safe_imap_mcp.service import (
+from safe_imap_mcp_server.config import Config
+from safe_imap_mcp_server.imap_adapter import connect as imap_connect
+from safe_imap_mcp_server.index import MessageIndex
+from safe_imap_mcp_server.mailbox import FolderNotFound, MailboxError, ReadOnlyMailbox
+from safe_imap_mcp_server.reconnect import ReconnectingMailbox
+from safe_imap_mcp_server.service import (
     AttachmentText,
     MailService,
     MessageDetail,
@@ -72,7 +72,7 @@ AttachmentId = Annotated[
 def build_server(
     service: MailService, *, allow_raw_html: bool, allow_save: bool = False
 ) -> MCPServer:
-    server = MCPServer("safe-imap-mcp", instructions=INSTRUCTIONS)
+    server = MCPServer("safe-imap-mcp-server", instructions=INSTRUCTIONS)
 
     @server.tool(
         annotations=_ANNOTATIONS,

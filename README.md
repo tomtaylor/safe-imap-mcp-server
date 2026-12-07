@@ -1,4 +1,4 @@
-# safe-imap-mcp
+# safe-imap-mcp-server
 
 A stdio [MCP](https://modelcontextprotocol.io) server that gives an AI agent **read-only** access to **one folder** of an IMAP mailbox. The rest of the mailbox is invisible: other folders can't be listed, searched, fetched or even named.
 
@@ -23,11 +23,10 @@ The server never changes the mailbox. The folder is opened read-only (`EXAMINE`)
 
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.13+.
 
+Run it straight from GitHub with `uvx`; there's nothing to install separately:
+
 ```sh
-git clone <this repo> safe-imap-mcp
-cd safe-imap-mcp
-uv sync
-uv run safe-imap-mcp --help
+uvx git+https://github.com/tomtaylor/safe-imap-mcp-server --help
 ```
 
 ## Configure your MCP client
@@ -39,7 +38,7 @@ Claude Code:
 ```sh
 claude mcp add safe-imap \
   -e SAFE_IMAP_PASSWORD_FILE=$HOME/.config/safe-imap/password \
-  -- uv --directory /path/to/safe-imap-mcp run safe-imap-mcp \
+  -- uvx git+https://github.com/tomtaylor/safe-imap-mcp-server \
      --host imap.example.com --username me@example.com --folder Agent
 ```
 
@@ -49,8 +48,8 @@ Other clients (JSON config):
 {
   "mcpServers": {
     "safe-imap": {
-      "command": "uv",
-      "args": ["--directory", "/path/to/safe-imap-mcp", "run", "safe-imap-mcp"],
+      "command": "uvx",
+      "args": ["git+https://github.com/tomtaylor/safe-imap-mcp-server"],
       "env": {
         "SAFE_IMAP_HOST": "imap.example.com",
         "SAFE_IMAP_USERNAME": "me@example.com",
@@ -89,7 +88,7 @@ Each option can be a CLI flag or an environment variable; the CLI wins. Giving a
 `save_attachment` only exists when `--attachment-dir` is set. The directory the server writes to and the path the agent should use for it can differ, for example when the agent runs in a container:
 
 ```sh
-safe-imap-mcp ... \
+safe-imap-mcp-server ... \
   --attachment-dir /home/me/agent-workspace/attachments \
   --attachment-agent-dir /workspace/attachments
 ```
@@ -121,6 +120,9 @@ Read/unread state is deliberately not shown to the agent.
 The project is built test-first; see [`docs/PLAN.md`](docs/PLAN.md) for the design, threat model and decision log.
 
 ```sh
+git clone https://github.com/tomtaylor/safe-imap-mcp-server.git
+cd safe-imap-mcp-server
+uv sync
 uv run pytest                 # unit tests (fast; no network)
 uv run pytest --cov           # with branch coverage
 uv run ruff check . && uv run ruff format --check .

@@ -1,6 +1,6 @@
 import pytest
 
-from safe_imap_mcp.extract import ExtractedText, ExtractionError, extract_text_inline
+from safe_imap_mcp_server.extract import ExtractedText, ExtractionError, extract_text_inline
 from tests.documents import make_docx, make_pdf, make_xlsx, make_zip_bomb
 
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"

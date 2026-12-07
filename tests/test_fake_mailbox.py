@@ -2,7 +2,7 @@ from datetime import UTC, date, datetime
 
 import pytest
 
-from safe_imap_mcp.mailbox import FolderNotFound, FolderStatus, MailboxError
+from safe_imap_mcp_server.mailbox import FolderNotFound, FolderStatus, MailboxError
 from tests.fake_mailbox import FakeMailbox, make_message
 
 T1 = datetime(2026, 12, 1, 9, 0, tzinfo=UTC)

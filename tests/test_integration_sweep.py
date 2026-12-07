@@ -20,10 +20,10 @@ import pytest
 from mcp import Client
 from mcp.server.mcpserver import MCPServer
 
-from safe_imap_mcp.config import Config, load_config
-from safe_imap_mcp.ids import Ref
-from safe_imap_mcp.imap_adapter import ImapClientMailbox
-from safe_imap_mcp.server import run_server
+from safe_imap_mcp_server.config import Config, load_config
+from safe_imap_mcp_server.ids import Ref
+from safe_imap_mcp_server.imap_adapter import ImapClientMailbox
+from safe_imap_mcp_server.server import run_server
 from tests.documents import make_pdf
 
 pytestmark = pytest.mark.integration

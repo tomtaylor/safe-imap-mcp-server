@@ -32,7 +32,7 @@ import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
-from safe_imap_mcp.mailbox import (
+from safe_imap_mcp_server.mailbox import (
     CommandFailed,
     ConnectionLost,
     Criterion,

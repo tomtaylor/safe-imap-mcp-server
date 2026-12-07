@@ -101,7 +101,7 @@ class _Sources:
     """Typed lookups that prefer CLI values over environment variables."""
 
     def __init__(self, argv: Sequence[str], env: Mapping[str, str]) -> None:
-        parser = _Parser(prog="safe-imap-mcp", allow_abbrev=False)
+        parser = _Parser(prog="safe-imap-mcp-server", allow_abbrev=False)
         for option in _OPTIONS.values():
             if option.kind == "flag":
                 parser.add_argument(option.flag, dest=option.dest, action="store_const", const=True)
